@@ -1,6 +1,6 @@
 from datetime import datetime
 from enum import StrEnum
-from typing import List, Optional, Annotated
+from typing import Annotated
 from uuid import UUID
 
 from pydantic import BaseModel, Field, field_validator
@@ -35,6 +35,7 @@ class OrderItemSchema(BaseModel):
 
 
 class CreateOrderSchema(BaseModel):
+    # 注文の中の明細は1件以上必要
     order: list[OrderItemSchema] = Field(min_length=1)
 
 
@@ -45,4 +46,4 @@ class GetOrderSchema(CreateOrderSchema):
 
 
 class GetOrdersSchema(BaseModel):
-    orders: List[GetOrderSchema]
+    orders: list[GetOrderSchema]
