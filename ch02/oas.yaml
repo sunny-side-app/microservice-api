@@ -2,7 +2,9 @@ openapi: 3.0.3
 
 info:
   title: Orders API
-  description: API that allows you to manage orders for CoffeeMesh
+  description: API that allows you to manage orders for CoffeeMesh. 
+    APIスキーマを定義する。ここでは特に、Pydanticモデルを定義する。
+    api.pyで入力バリデーションで利用する。
   version: 1.0.0
 
 servers:
